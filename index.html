@@ -5,9 +5,108 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0f172a" />
     <title>Student Skill Token</title>
+    <link rel="stylesheet" href="/src/style.css" />
   </head>
   <body>
-    <div id="app"></div>
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">S</div>
+        <div><strong>SST</strong><span>Skill Ledger</span></div>
+      </div>
+      <nav>
+        <button class="nav-link active" data-page="pathway">Skill pathway</button>
+        <button class="nav-link" data-page="award">Award credits</button>
+        <button class="nav-link" data-page="dashboard">Learner dashboard</button>
+        <button class="nav-link" data-page="allowance">Trainer allowance</button>
+      </nav>
+      <div class="network-state"><span class="dot"></span><span id="side-network">Wallet disconnected</span></div>
+    </aside>
+
+    <main>
+      <header>
+        <button class="mobile-menu" id="mobile-menu" aria-label="Open navigation">Menu</button>
+        <div><p class="eyebrow">STUDENT REWARD DEMO</p><h1 id="page-title">Skill pathway</h1></div>
+        <button class="wallet-button" id="wallet-button">Connect wallet</button>
+      </header>
+
+      <section class="wallet-strip">
+        <div><span>Connected account</span><strong id="account">Not connected</strong></div>
+        <div><span>Network</span><strong id="network">-</strong></div>
+        <button class="text-button hidden" id="disconnect">Disconnect</button>
+      </section>
+
+      <section class="page active" id="pathway">
+        <div class="page-heading">
+          <div><p class="eyebrow">LEARNING JOURNEY</p><h2>Choose a milestone</h2></div>
+          <span class="demo-pill">Demo activity only</span>
+        </div>
+        <div class="milestone-grid">
+          <button class="milestone-card" data-milestone="Practice">
+            <span class="step">01</span><span class="milestone-icon">P</span>
+            <h3>Practice</h3><p>Complete a guided practice session</p>
+            <div class="reward-row"><span>Reward</span><strong>10 SST</strong></div>
+          </button>
+          <button class="milestone-card" data-milestone="Project">
+            <span class="step">02</span><span class="milestone-icon">R</span>
+            <h3>Project</h3><p>Submit a practical project</p>
+            <div class="reward-row"><span>Reward</span><strong>10 SST</strong></div>
+          </button>
+          <button class="milestone-card" data-milestone="Mentoring">
+            <span class="step">03</span><span class="milestone-icon">M</span>
+            <h3>Mentoring</h3><p>Support a peer session</p>
+            <div class="reward-row"><span>Reward</span><strong>10 SST</strong></div>
+          </button>
+        </div>
+        <div class="receipt-card" id="milestone-receipt">
+          <div><span class="eyebrow">MILESTONE RECEIPT</span><h3>No award confirmed yet</h3><p>Select a milestone and confirm an award.</p></div>
+          <button class="secondary-button" data-go="award">Open award flow</button>
+        </div>
+      </section>
+
+      <section class="page" id="award">
+        <div class="page-heading"><div><p class="eyebrow">TREASURY ACTION</p><h2>Award credits</h2></div></div>
+        <div class="split-layout">
+          <form class="panel" id="award-form">
+            <label>Milestone<select id="award-milestone"><option>Practice</option><option>Project</option><option>Mentoring</option></select></label>
+            <label>Learner wallet preview<input id="award-address" placeholder="0x..." autocomplete="off"></label>
+            <label>Reward amount<input id="award-amount" type="number" min="0.000000000000000001" step="any" value="10"></label>
+            <div class="summary-row"><span>Selected reward</span><strong id="award-preview">10 SST</strong></div>
+            <div class="form-actions"><button type="button" class="secondary-button" id="award-cancel">Cancel</button><button class="primary-button" type="submit">Confirm award</button></div>
+          </form>
+          <div class="panel preview-panel"><span class="eyebrow">AWARD RECEIPT</span><div id="award-status" class="empty-state">Nothing confirmed</div></div>
+        </div>
+      </section>
+
+      <section class="page" id="dashboard">
+        <div class="page-heading"><div><p class="eyebrow">TOKEN LEDGER</p><h2>Learner dashboard</h2></div></div>
+        <div class="metric-grid">
+          <article><span>Token name</span><strong id="token-name">-</strong></article>
+          <article><span>Symbol</span><strong id="token-symbol">-</strong></article>
+          <article><span>Total supply</span><strong id="token-supply">-</strong></article>
+          <article class="accent"><span>Connected balance</span><strong id="token-balance">-</strong></article>
+        </div>
+        <div class="split-layout dashboard-grid">
+          <form class="panel" id="lookup-form"><h3>Balance lookup</h3><label>Wallet address<input id="lookup-address" placeholder="0x..."></label><button class="primary-button" type="submit">Look up balance</button><div class="lookup-result" id="lookup-result">Enter an address</div></form>
+          <form class="panel" id="transfer-form"><h3>Transfer SST</h3><label>Destination<input id="transfer-address" placeholder="0x..."></label><label>Amount<input id="transfer-amount" type="number" min="0.000000000000000001" step="any" placeholder="0.00"></label><button class="primary-button" type="submit">Transfer</button></form>
+        </div>
+      </section>
+
+      <section class="page" id="allowance">
+        <div class="page-heading"><div><p class="eyebrow">DELEGATED SPENDING</p><h2>Trainer allowance</h2></div></div>
+        <div class="split-layout">
+          <form class="panel" id="approve-form"><h3>Approve spender</h3><label>Trainer / delegate<input id="approve-address" placeholder="0x..."></label><label>Allowance (SST)<input id="approve-amount" type="number" min="0" step="any" placeholder="50"></label><button class="primary-button" type="submit">Approve</button></form>
+          <form class="panel" id="allowance-form"><h3>Allowance lookup</h3><label>Owner<input id="allowance-owner" placeholder="0x..."></label><label>Spender<input id="allowance-spender" placeholder="0x..."></label><button class="primary-button" type="submit">Check allowance</button><div class="lookup-result" id="allowance-result">No allowance checked</div></form>
+          <form class="panel" id="transfer-from-form"><h3>Send delegated tokens</h3><label>Owner treasury<input id="from-address" placeholder="0x..."></label><label>Recipient<input id="from-recipient" placeholder="0x..."></label><label>Amount<input id="from-amount" type="number" min="0.000000000000000001" step="any" placeholder="30"></label><button class="primary-button" type="submit">Send from allowance</button></form>
+          <form class="panel" id="revoke-form"><h3>Revoke allowance</h3><label>Trainer / delegate<input id="revoke-address" placeholder="0x..."></label><button class="danger-button" type="submit">Revoke allowance</button></form>
+        </div>
+      </section>
+
+      <section class="activity" id="activity">
+        <div class="activity-head"><h3>Transaction activity</h3><button class="text-button" id="clear-log">Clear</button></div>
+        <div id="activity-list"><div class="empty-log">No transactions yet</div></div>
+      </section>
+    </main>
+    <div id="toast" role="status"></div>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>
